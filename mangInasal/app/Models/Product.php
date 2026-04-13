@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     protected $fillable = [
-        'name',
-        'description',
-        'price',
-        'image',
-        'stock',
+        'name', 
+        'description', 
+        'price', 
+        'image', 
+        'stock', 
         'is_available',
         'category_id'
     ];

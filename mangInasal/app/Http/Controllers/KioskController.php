@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\DB;
 
 class KioskController extends Controller
 {
-
-public function welcome()
-{
-    return view('kiosk.welcome');
-}
     public function index()
     {
         $products = Product::with('category')->where('is_available', true)->get();
@@ -157,7 +152,7 @@ public function welcome()
     public function clearCart()
     {
         session()->forget('cart');
-        return response()->json(['success' => true]);
+        return response()->json(['success' => true, 'message' => 'Cart cleared']);
     }
 
     public function checkout(Request $request)

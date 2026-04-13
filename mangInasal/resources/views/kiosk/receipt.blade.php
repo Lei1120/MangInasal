@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Order Receipt - Mang Inasal</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -51,22 +50,17 @@
                 @endforeach
             </div>
             
-            <div class="total">Total: ₱{{ number_format($order->total_amount, 2) }}</div>
+            <div class="total">
+                Total: ₱{{ number_format($order->total_amount, 2) }}
+            </div>
         </div>
         
         <div class="footer">
             <p><i class="fas fa-bell"></i> Please wait for your order to be prepared</p>
+            <p style="font-size: 12px; margin-top: 10px;">Present this receipt when claiming your order</p>
             <button onclick="window.print()" class="print-btn"><i class="fas fa-print"></i> Print Receipt</button>
-            <button onclick="window.location.href='/kiosk'"><i class="fas fa-plus-circle"></i> New Order</button>
+           <button onclick="window.location.href='/kiosk'"><i class="fas fa-plus-circle"></i> New Order</button>
         </div>
     </div>
-    
-    <script>
-        // Clear cart when receipt page loads
-        fetch('/kiosk/cart/clear', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }
-        });
-    </script>
 </body>
 </html>
